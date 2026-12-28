@@ -7,6 +7,16 @@ et ce projet respecte la [version sémantique](https://semver.org/lang/fr/spec/v
 
 ## [Unreleased]
 
+### Ajouté
+
+- Publication npm : paquet `@nairolf138/eos-mcp`, commande `eos-mcp` installable en une ligne (`npx -y @nairolf138/eos-mcp`), nom de registre MCP `io.github.Nairolf138/eos-mcp`.
+- Premier skill Eos : `skills/eos-patch-checklist/SKILL.md`, checklist de patch DMX avant spectacle et test des projecteurs canal par canal avec garde-fous anti-dommage.
+- Durcissement HTTP et approbation opérateur (merge PR #292, novembre 2026) : passerelle HTTP protégée et approbation humaine d'une exécution unique via `eos-mcp --approve <challenge>`.
+
+### Modifié
+
+- Version portée à 1.1.0 ; README : installation `npx` et configuration client MCP en avant, clone relégué en Development.
+
 ## [1.0.0] - 2026-09-15
 
 ### Ajouté

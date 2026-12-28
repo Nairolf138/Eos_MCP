@@ -180,7 +180,18 @@ async function registerManualSections(
 }
 
 export async function registerManualResource(server: McpServer): Promise<void> {
-  const { buffer } = await loadManualBuffer();
+  let buffer: Buffer;
+  try {
+    ({ buffer } = await loadManualBuffer());
+  } catch {
+    // The ETC manual PDF is not bundled in the npm package (size and
+    // redistribution rights). The manual resource is optional: the server
+    // must start without it, e.g. when installed via npx.
+    console.error(
+      `Manuel EOS (${MANUAL_FILENAME}) introuvable : ressource manuel desactivee, serveur demarre sans.`
+    );
+    return;
+  }
   const base64Data = buffer.toString('base64');
 
   registerPdfResource(server, {

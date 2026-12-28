@@ -1,8 +1,23 @@
 {
-  "name": "eos_mcp",
-  "version": "1.0.0",
+  "name": "@nairolf138/eos-mcp",
+  "version": "1.1.0",
+  "mcpName": "io.github.Nairolf138/eos-mcp",
   "description": "Production-oriented Model Context Protocol (MCP) server for ETC Eos-family lighting consoles and Eos Nomad over OSC.",
   "main": "dist/server/index.js",
+  "bin": {
+    "eos-mcp": "dist/server/index.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "manifest.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "docs/cookbook.md",
+    "docs/llm-agent-guide.md"
+  ],
   "scripts": {
     "build": "tsc && node -e \"const fs=require('node:fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('manifest.json','dist/manifest.json');\"",
     "tsc": "tsc",
@@ -22,7 +37,8 @@
     "package:windows": "npm run build && node -e \"require('node:fs').mkdirSync('dist/bin',{recursive:true});\" && pkg dist/server/index.js --targets node22-win-x64 --output dist/bin/eos-mcp.exe",
     "lint:manifest": "ts-node --transpile-only scripts/validateManifest.ts",
     "test:unit": "jest --passWithNoTests --testPathIgnorePatterns='\\.integration\\.test\\.ts$'",
-    "test:conformance": "jest --passWithNoTests src/services/osc/__tests__/eos-conformance.integration.test.ts"
+    "test:conformance": "jest --passWithNoTests src/services/osc/__tests__/eos-conformance.integration.test.ts",
+    "prepack": "npm run build"
   },
   "keywords": [
     "etc-eos",
@@ -45,6 +61,20 @@
   },
   "license": "AGPL-3.0-only",
   "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nairolf138/Eos_MCP.git"
+  },
+  "homepage": "https://nairolfconcept.fr/eos-mcp.html",
+  "bugs": {
+    "url": "https://github.com/Nairolf138/Eos_MCP/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.20.1",
     "dotenv": "^16.4.5",

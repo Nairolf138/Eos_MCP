@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /*
  * Copyright 2026 Florian Ribes (NairolfConcept)
  * SPDX-License-Identifier: AGPL-3.0-only
