@@ -87,18 +87,50 @@ See [`docs/architecture.md`](docs/architecture.md) for the internal architecture
 
 ### Install
 
-```bash
-git clone https://github.com/Nairolf138/Eos_MCP.git
-cd Eos_MCP
-npm install
-cp .env.example .env
-```
-
-For a first connection, start in observation mode:
+Run Eos MCP directly with `npx` (Node.js 20+), no clone or build required:
 
 ```bash
-EOS_READ_ONLY=true EOS_STRICT_MODE=true npm run start:dev
+EOS_READ_ONLY=true EOS_STRICT_MODE=true npx -y @nairolf138/eos-mcp
 ```
+
+Or install it globally:
+
+```bash
+npm install -g @nairolf138/eos-mcp
+eos-mcp --list-tools
+eos-mcp --check-config
+```
+
+#### MCP client configuration
+
+Generic stdio configuration for an MCP client (adjust the console address):
+
+```json
+{
+  "mcpServers": {
+    "eos-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nairolf138/eos-mcp"],
+      "env": {
+        "OSC_REMOTE_ADDRESS": "192.168.50.10",
+        "EOS_READ_ONLY": "true",
+        "EOS_STRICT_MODE": "true",
+        "EOS_MCP_ALLOWED_TOOL_PROFILE": "read_only"
+      }
+    }
+  }
+}
+```
+
+With Claude Code:
+
+```bash
+claude mcp add eos-mcp -- npx -y @nairolf138/eos-mcp
+```
+
+For development from source instead, see the Development section below.
+
+For a first connection, start in observation mode (read-only + strict mode, as above).
 
 On Eos or Nomad, enable **OSC RX** and **OSC TX** under:
 
@@ -133,8 +165,7 @@ Eos MCP supports two main integration patterns.
 Suitable for local MCP clients that launch the server as a subprocess:
 
 ```bash
-npm run build
-npm start
+npx -y @nairolf138/eos-mcp
 ```
 
 ### Streamable HTTP MCP / HTTP gateway
@@ -204,6 +235,12 @@ Useful references:
 - [`docs/eos-version-compatibility.md`](docs/eos-version-compatibility.md) — Eos 2.x / 3.x compatibility notes;
 - [`docs/troubleshooting-osc-eos.md`](docs/troubleshooting-osc-eos.md) — Eos OSC troubleshooting.
 
+## Skills
+
+Ready-to-use agent skills shipped with this repository:
+
+- [`skills/eos-patch-checklist/SKILL.md`](skills/eos-patch-checklist/SKILL.md) — pre-show DMX patch checklist for ETC Eos: address conflicts, universe overflow, unpatched fixtures, plus a safe channel-by-channel fixture test with anti-damage guardrails. Read-only by default; no show modification without explicit confirmation.
+
 ## Documentation
 
 | Topic | Document |
@@ -226,6 +263,14 @@ Useful references:
 The previous long-form README has been preserved for reference in [`docs/README-legacy.md`](docs/README-legacy.md).
 
 ## Development
+
+```bash
+git clone https://github.com/Nairolf138/Eos_MCP.git
+cd Eos_MCP
+npm install
+cp .env.example .env
+EOS_READ_ONLY=true EOS_STRICT_MODE=true npm run start:dev
+```
 
 Useful commands:
 
