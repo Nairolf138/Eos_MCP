@@ -1,7 +1,7 @@
 {
   "name": "Eos MCP",
-  "description": "Production-oriented MCP server for ETC Eos-family lighting consoles and Eos Nomad over OSC, with typed tools, guided workflows, safety controls and HTTP/STDIO transports.",
-  "version": "1.0.0",
+  "description": "Production-oriented MCP server for ETC Eos-family lighting consoles and Eos Nomad over OSC: 125 typed tools, guided workflows, safety controls and HTTP/STDIO transports.",
+  "version": "1.1.0",
   "mcp": {
     "schema_version": "1.0",
     "documentation_url": "https://github.com/Nairolf138/Eos_MCP",
@@ -83,12 +83,26 @@
           "eos_workflow_patch_fixture",
           "eos_workflow_patch_scan",
           "eos_workflow_rehearsal_go_safe"
-        ]
+        ],
+        "count": 125,
+        "catalog_url": "https://github.com/Nairolf138/Eos_MCP/blob/main/docs/tools.md"
       }
     },
     "schemas": {
       "tool_catalog": "/schemas/tools/index.json"
     },
     "agent_guide_url": "https://github.com/Nairolf138/Eos_MCP/blob/main/docs/llm-agent-guide.md"
-  }
+  },
+  "keywords": [
+    "lighting",
+    "theatre",
+    "stage-lighting",
+    "etc-eos",
+    "eos-nomad",
+    "osc",
+    "show-control",
+    "dmx",
+    "mcp"
+  ],
+  "category": "automation"
 }
