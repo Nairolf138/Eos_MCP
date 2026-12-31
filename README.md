@@ -209,9 +209,9 @@ New automations should be validated with **Eos Nomad/offline first**, then teste
 
 Read the full checklist before live use: [`docs/live-safety-checklist.md`](docs/live-safety-checklist.md).
 
-## High-level workflows for AI agents
+## High-level workflows for AI agents (6 of 125 tools)
 
-Eos MCP includes guided workflows that reduce the need for an LLM to assemble long sequences of low-level Eos commands itself. Examples include:
+Eos MCP exposes 125 tools in total (see docs/tools.md for the complete catalog). Among them, 6 guided workflows reduce the need for an LLM to assemble long sequences of low-level Eos commands itself. Examples include:
 
 - `eos_workflow_autopatch_band` — prepare a structured band / fixture patch;
 - `eos_workflow_create_look` — build a lighting look from channels, groups or palettes;
